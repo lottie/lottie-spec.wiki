@@ -41,3 +41,13 @@ tools/mike alias -u 1.2 latest
 ```
 
 The workflow [Tag Latest](https://github.com/lottie/lottie-spec/actions/workflows/tag-latest.yml) can be triggered on a tag to mark it as the latest version.
+
+
+## Publishing a new Version
+
+* Merge outstanding requests from https://github.com/lottie/lottie-spec/pulls
+* Ensure the schema `$id` is up to date - https://github.com/lottie/lottie-spec/blob/main/schema/root.json
+* Create a git tag with the name of the new version (eg: `1.0`) and push it
+* Wait until github actions are done
+* Manually run the [tag latest](https://github.com/lottie/lottie-spec/actions/workflows/tag-latest.yml) workflow (if applicable)
+* Merge the news / validator changes at https://github.com/lottie/lottie.github.io/pulls
